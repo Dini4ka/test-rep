@@ -1,0 +1,159 @@
+/* Основной контейнер профиля */
+.profile-container {
+    max-width: 600px;
+    min-height: 800px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    padding: 2rem;
+    text-align: center;
+    margin-top: 30px;
+}
+
+/* Аватар */
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #007bff;
+    margin-bottom: 1rem;
+    cursor: pointer;
+}
+
+/* Имя пользователя */
+.profile-name {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #333;
+}
+
+/* Дата рождения */
+.birth-date {
+    font-weight: 200;
+    color: lightgray;
+}
+
+/* Город */
+.profile-city {
+    font-size: 1rem;
+    color: #666;
+}
+
+/* Контейнер загрузки аватара */
+.avatar-container {
+    position: relative;
+    display: inline-block;
+}
+
+.avatar-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.avatar-container:hover .avatar-overlay {
+    opacity: 1;
+}
+
+.change-avatar-text {
+    color: white;
+    font-weight: bold;
+}
+
+#id_avatar {
+    display: none;
+}
+
+/* Блок кнопок и секций */
+.category-wrap {
+    margin-top: 2rem;
+    padding: 1rem 1.5rem;
+    background: #f0f8ff; /* светло-синий фон */
+    border: 1px solid #add8e6; /* голубая рамка */
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 10px rgba(173, 216, 230, 0.3); /* тень */
+}
+
+/* Заголовок секции "Друзья" */
+.category-wrap h6 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    color: #0056b3; /* насыщенный синий */
+    text-align: center;
+}
+
+/* Контейнер для сетки друзей */
+.friends-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.2rem;
+    margin-top: 0.5rem;
+}
+
+/* Блок друга */
+.friends_block {
+    width: 100px;
+    text-align: center;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    background: #ffffff;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.1);
+}
+
+.friends_block:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.2);
+}
+
+/* Аватар друга */
+.friends_block img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #007bff;
+    margin-bottom: 0.5rem;
+}
+
+/* Имя друга */
+.friends_block h4 {
+    font-size: 0.85rem;
+    line-height: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #333;
+}
+
+/* Адаптивность */
+@media (max-width: 600px) {
+    .category-wrap {
+        padding: 1rem;
+    }
+
+    .friends_block {
+        width: 90px;
+    }
+
+    .friends_block img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .friends_block h4 {
+        font-size: 0.75rem;
+    }
+}

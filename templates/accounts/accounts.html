@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Профиль{% endblock %}
+
+{% block content %}
+      <section class="card pad" style="margin-bottom: 16px">
+        <div style="display: flex; align-items: center; gap: 16px">
+          <div class="logo" style="width: 64px; height: 64px"></div>
+          <div>
+            <h2>Ваш профиль</h2>
+            <p>Краткая информация и настройки.</p>
+          </div>
+        </div>
+      </section>
+      <div class="grid">
+        <div class="col-8">
+          <div class="card pad">
+            <h3>Посты</h3>
+            <p>Список ваших публикаций появится здесь.</p>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="card pad">
+            <h3>О вас</h3>
+            <p>Биография, ссылки, интересы.</p>
+          </div>
+        </div>
+      </div>
+{% endblock %}

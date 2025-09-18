@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Заявки в друзья{% endblock %}
+
+{% block style %}
+<link href="{% static 'css/account/friends_request.css' %}" rel="stylesheet">
+{% endblock %}
+
+{% block main %}
+<div class="profile-container">
+    <h2>Заявки в друзья</h2>
+
+    <!-- Исходящие заявки -->
+    <div class="section">
+        <h4>Вы отправили заявки (ожидают подтверждения):</h4>
+        {% if not_confirmed_friends %}
+            <ul class="friends-list">
+                {% for friend in not_confirmed_friends %}
+                    <li class="friend-item">
+                        {{ friend.user_friends.first_name }} {{ friend.user_friends.last_name }}
+                        — <em>ожидает подтверждения</em>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Нет отправленных заявок.</p>
+        {% endif %}
+    </div>
+
+    <!-- Входящие заявки -->
+    <div class="section">
+        <h4>Входящие заявки: ({{ not_confirmed_friends_count }})</h4>
+        {% if incoming_requests %}
+            <ul class="friends-list">
+                {% for f in incoming_requests %}
+                    <li class="friend-item">
+                        {{ f.user.first_name }} {{ f.user.last_name }}
+                        <form method="post" action="{% url 'confirm_friend' f.user.id %}" class="inline-form">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-confirm">Подтвердить</button>
+                        </form>
+                        <form method="post" action="{% url 'reject_friend' f.user.id %}" class="inline-form">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-reject">Отклонить</button>
+                        </form>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Нет входящих заявок.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

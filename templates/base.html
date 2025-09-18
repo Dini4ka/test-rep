@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    {% load static %}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Sora:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/css/main.css" />
+    <link rel="stylesheet" href="/static/css/home.css" />
+    <link
+      rel="icon"
+      href="{% static 'images/account/default.jpg' %}"
+      type="image/jpeg"
+    />
+    {% block static %} {% endblock %}
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="app-header-inner">
+        <a class="brand" href="/">
+          <span class="logo"></span>
+          <span class="name">Social</span>
+        </a>
+        <nav class="nav">
+          {% if request.user.is_authenticated %}
+          <a href="/" class="{% if request.path == '/' %}active{% endif %}"
+            >Профиль</a
+          >
+          <a
+            href="/posts/"
+            class="{% if request.path == '/posts/' %}active{% endif %}"
+            >Посты</a
+          >
+          <a
+            href="/dialogs/"
+            class="{% if request.path == '/dialogs/' %}active{% endif %}"
+            >Диалоги</a
+          >
+          <a
+            href="{% url 'accounts:account_settings' %}"
+            class="{% if request.path == '/accounts/account_settings/' %}active{% endif %}"
+            >Настройки профиля</a
+          >
+          <form
+            method="post"
+            action="{% url 'registration:logout' %}"
+            style="display: inline"
+          >
+            {% csrf_token %}
+            <button type="submit" class="nav-link-like-btn">Выйти</button>
+          </form>
+          {% else %}
+          <a
+            href="/registration/"
+            class="{% if request.path == '/registration/' %}active{% endif %}"
+            >Регистрация</a
+          >
+          <a
+            href="{% url 'registration:login' %}"
+            class="{% if request.path == '/registration/login/' %}active{% endif %}"
+            >Войти</a
+          >
+          {% endif %}
+        </nav>
+      </div>
+    </header>
+    <main class="container">{% block content %}{% endblock %}</main>
+    <div class="app-footer">© Social, 2025</div>
+  </body>
+</html>

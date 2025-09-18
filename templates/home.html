@@ -1,0 +1,44 @@
+{% extends "base.html" %} {% block title %}Home{% endblock %} {% block static %}
+<link rel="stylesheet" href="/static/css/home.css" />
+{% endblock %} {% block content %}
+<div class="hero">
+  <div class="hero-content">
+    {% if request.user.is_authenticated %}
+    <div class="user-card">
+      <div class="user-avatar">
+        {% if profile.avatar %}
+        <img
+          src="{{ profile.avatar.url }}"
+          alt="Avatar"
+          class="profile-avatar"
+        />
+        {% else %}
+        <div class="default-avatar">👤</div>
+        {% endif %}
+      </div>
+      <div class="user-info">
+        <h2>{{ request.user.first_name }} {{ request.user.last_name }}</h2>
+        <p><strong>Username:</strong> {{ request.user.username }}</p>
+        <p><strong>Email:</strong> {{ request.user.email }}</p>
+        {% if profile.city %}
+        <p><strong>Город:</strong> {{ profile.city }}</p>
+        {% endif %} {% if profile.birthday %}
+        <p>
+          <strong>Дата рождения:</strong> {{ profile.birthday|date:"d.m.Y" }}
+        </p>
+        {% endif %}
+        <a href="{% url 'accounts:account_settings' %}" class="btn-settings"
+          >Настроить</a
+        >
+      </div>
+    </div>
+    {% else %}
+    <h1>Добро пожаловать в SocialApp</h1>
+    <div class="hero-buttons">
+      <a class="btn-secondary" href="/registration/">Зарегистрироваться</a>
+      <a class="btn-secondary" href="{% url 'registration:login' %}">Войти</a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

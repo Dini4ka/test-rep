@@ -1,0 +1,23 @@
+{% extends "base.html" %} {% block title %}Вход{% endblock %} {% block static %}
+<link rel="stylesheet" href="/static/css/registration/registration.css" />
+{% endblock %} {% block content %}
+<form method="POST" class="registration-form card pad">
+  {% csrf_token %}
+  <div>
+    {% for field in form %}
+    <div class="form-row">
+      <div class="hover">{{ field }}</div>
+      {% if field.help_text %}
+      <span class="help-text">{{ field.help_text }}</span>
+      {% endif %}
+      <small class="text-danger">{{ field.errors }}</small>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="registration-actions">
+    <button type="submit" class="btn-primary" name="registration">
+      Зарегистрироваться
+    </button>
+  </div>
+</form>
+{% endblock %}

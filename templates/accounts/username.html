@@ -1,0 +1,89 @@
+{% extends 'base.html' %} {% load static %} {% block style %}
+<link href="{% static 'css/account/username.css' %}" rel="stylesheet" />
+{% endblock %} {% block title %} Войти в аккаунт {% endblock %} {% block main %}
+<div class="profile-container">
+  {% if request.user == profile.user %}
+  <form
+    method="post"
+    enctype="multipart/form-data"
+    id="avatar-form"
+    action="{% url 'accounts:upload_avatar' %}"
+  >
+    {% csrf_token %}
+    <label class="avatar-container">
+      {% if profile.avatar %}
+      <img src="{{ profile.avatar.url }}" alt="Avatar" class="profile-avatar" />
+      {% endif %}
+      <div class="avatar-overlay">
+        <div class="change-avatar-text">Изменить</div>
+      </div>
+      <input type="file" id="id_avatar" name="avatar" />
+    </label>
+  </form>
+  {% else %}
+  <label class="avatar-container">
+    {% if profile.avatar %}
+    <img src="{{ profile.avatar.url }}" alt="Avatar" class="profile-avatar" />
+    {% endif %}
+  </label>
+  {% endif %}
+
+  <div class="profile-name">
+    {{ profile.user.first_name }} {{ profile.user.last_name }}
+  </div>
+
+  {% if profile.birthday %}
+  <div class="birth-date">{{ profile.birthday|date:"M. d, Y" }}</div>
+  {% endif %} {% if profile.city %}
+  <div class="profile-city">Город: {{ profile.city }}</div>
+  {% endif %}
+
+  <div class="category-wrap">
+    {% if is_friend %}
+    <a href="{% url 'accounts:delete_friend' profile.user.username %}"
+      >Удалить из друзей</a
+    >
+    {% else %}
+    <a href="{% url 'accounts:add_friend' profile.user.username %}"
+      >Добавить в друзья</a
+    >
+    {% endif %}
+  </div>
+
+  <div class="category-wrap">
+    <h6>Друзья</h6>
+    <div class="friends-list">
+      {% for friend in friends1 %}
+      <div class="friends_block">
+        <a href="{% url 'accounts:account' friend.user_friends.username %}">
+          <img
+            src="{{ friend.user_friends.profile.avatar.url }}"
+            alt="{{ friend.user_friends.username }}"
+            class="rounded-circle w-100"
+          />
+        </a>
+        <h4 class="card-title wordwrap textowerflow">
+          {{ friend.user_friends.first_name }} {{ friend.user_friends.last_name
+          }}
+        </h4>
+      </div>
+      {% endfor %} {% for friend in friends2 %}
+      <div class="friends_block">
+        <a href="{% url 'accounts:account' friend.user.username %}">
+          <img
+            src="{{ friend.user.profile.avatar.url }}"
+            alt="{{ friend.user.username }}"
+            class="rounded-circle w-100"
+          />
+        </a>
+        <h4 class="card-title wordwrap textowerflow">
+          {{ friend.user.first_name }} {{ friend.user.last_name }}
+        </h4>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<script src="{% static 'js/account/upload_avatar.js' %}"></script>
+{% endblock %}
